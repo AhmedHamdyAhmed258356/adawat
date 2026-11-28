@@ -21,7 +21,7 @@ function page(){var p=location.pathname.split('/').pop().replace('.html','');ret
 document.addEventListener('DOMContentLoaded',function(){
 var hd=document.querySelector('header.top .wrap'),bg=document.querySelector('.burger');
 if(hd){var bx=document.createElement('div');bx.className='tbx';
-bx.innerHTML='<button type="button" id="tb-s" aria-label="بحث (Ctrl+K)" title="بحث ( / )">🔍</button><button type="button" id="tb-d" aria-label="الوضع الداكن" title="الوضع الداكن">🌓</button><button type="button" id="tb-l" aria-label="English" title="Translate the site to English">EN</button>';
+bx.innerHTML='<button type="button" id="tb-s" aria-label="بحث (Ctrl+K)" title="بحث ( / )">🔍</button><button type="button" id="tb-d" aria-label="الوضع الداكن" title="الوضع الداكن">🌓</button><button type="button" id="tb-l" class="notranslate" translate="no" aria-label="English" title="Translate the site to English">EN</button>';
 hd.insertBefore(bx,bg);
 document.getElementById('tb-d').onclick=function(){var d=document.documentElement.getAttribute('data-theme')==='dark';if(d){document.documentElement.removeAttribute('data-theme');st('ad_theme','light')}else{document.documentElement.setAttribute('data-theme','dark');st('ad_theme','dark')}};
 try{localStorage.removeItem('ad_dig')}catch(e){}
