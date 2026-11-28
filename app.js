@@ -1,8 +1,9 @@
+window.TI=[{"id": "zakat", "title": "حاسبة الزكاة", "short": "زكاة المال والذهب والفضة وعروض التجارة مع حساب النصاب.", "cat": "مالية", "icon": "🕌"}, {"id": "age", "title": "حاسبة العمر", "short": "عمرك بالسنة والشهر واليوم، وتاريخ ميلادك بالهجري.", "cat": "تواريخ", "icon": "🎂"}, {"id": "percentage", "title": "حاسبة النسبة المئوية", "short": "ثلاث حاسبات للنسبة: الجزء، الكل، والزيادة أو النقص.", "cat": "مالية", "icon": "％"}, {"id": "date-converter", "title": "محول التاريخ هجري وميلادي", "short": "حوّل من الميلادي للهجري والعكس، وتاريخ اليوم الهجري.", "cat": "تواريخ", "icon": "📅"}, {"id": "bmi", "title": "حاسبة مؤشر كتلة الجسم BMI", "short": "هل وزنك مناسب لطولك؟ مع مقياس مرئي والوزن المثالي التقريبي.", "cat": "صحة", "icon": "⚖️"}, {"id": "date-diff", "title": "حاسبة الفرق بين تاريخين", "short": "كم يوم بين تاريخين، وكم يوم عمل.", "cat": "تواريخ", "icon": "⏳"}, {"id": "unit", "title": "محول الوحدات", "short": "طول، وزن، حرارة، مساحة، سرعة وحجم.", "cat": "أدوات عامة", "icon": "📏"}, {"id": "discount", "title": "حاسبة الخصم والتخفيضات", "short": "السعر بعد الخصم، وخصم على خصم.", "cat": "مالية", "icon": "🏷️"}, {"id": "vat", "title": "حاسبة ضريبة القيمة المضافة", "short": "أضف الضريبة للسعر أو استخرجها منه.", "cat": "مالية", "icon": "🧾"}, {"id": "loan", "title": "حاسبة القسط الشهري للقرض", "short": "القسط الشهري وإجمالي الفوائد وجدول السداد.", "cat": "مالية", "icon": "🏦"}, {"id": "calories", "title": "حاسبة السعرات الحرارية", "short": "احتياجك اليومي من السعرات للثبات أو النزول أو الزيادة.", "cat": "صحة", "icon": "🔥"}, {"id": "water", "title": "حاسبة شرب الماء اليومي", "short": "تقدير كمية الماء التي يحتاجها جسمك يومياً.", "cat": "صحة", "icon": "💧"}, {"id": "gpa", "title": "حاسبة المعدل التراكمي GPA", "short": "احسب GPA من المواد والساعات المعتمدة.", "cat": "تعليم", "icon": "🎓"}, {"id": "wordcount", "title": "عداد الكلمات والحروف", "short": "عدد الكلمات والحروف والجمل ووقت القراءة.", "cat": "أدوات عامة", "icon": "✍️"}, {"id": "password", "title": "مولد كلمات المرور", "short": "كلمة مرور قوية وعشوائية تُولَّد في متصفحك.", "cat": "أدوات عامة", "icon": "🔐"}, {"id": "split", "title": "حاسبة تقسيم الفاتورة", "short": "قسّم الحساب على الأصدقاء مع البقشيش.", "cat": "مالية", "icon": "🍽️"}, {"id": "tafqeet", "title": "تفقيط الأرقام (كتابة المبلغ بالحروف)", "short": "حوّل أي مبلغ إلى كتابة بالحروف العربية للشيكات والفواتير.", "cat": "مالية", "icon": "✍️"}, {"id": "profit-margin", "title": "حاسبة هامش الربح ونسبة الربح", "short": "احسب الربح وهامش الربح ونسبة الزيادة على التكلفة وسعر البيع المناسب.", "cat": "مالية", "icon": "📈"}, {"id": "compound-interest", "title": "حاسبة الفائدة المركبة والادخار", "short": "شوف رصيدك بعد سنين مع إضافة مبلغ شهري وعائد سنوي.", "cat": "مالية", "icon": "🌱"}, {"id": "tasbih", "title": "سبحة إلكترونية وعداد التسبيح", "short": "عداد تسبيح وأذكار وصلاة على النبي ﷺ بضغطة واحدة، يحفظ عدّك على جهازك.", "cat": "أدوات عامة", "icon": "📿"}];
 var DK=["اللهم صلِّ وسلِّم على نبينا محمد ﷺ","سبحان الله وبحمده، سبحان الله العظيم","أستغفر الله العظيم وأتوب إليه","لا حول ولا قوة إلا بالله","لا إله إلا الله وحده لا شريك له","حسبي الله لا إله إلا هو عليه توكلت","رب اشرح لي صدري ويسر لي أمري"];
 document.addEventListener("DOMContentLoaded",function(){var d=document.getElementById("dk");if(d)d.textContent=DK[Math.floor(Date.now()/3600000)%DK.length]});
 var $=function(i){return document.getElementById(i)};
 function num(i){return parseFloat($(i).value)}
-function fmt(x,d){d=d===undefined?2:d;return Number(x).toLocaleString('en-US',{maximumFractionDigits:d})}
+function fmt(x,d){d=d===undefined?2:d;var L='en-US';try{if(localStorage.getItem('ad_dig')==='ar')L='ar-EG'}catch(e){}return Number(x).toLocaleString(L,{maximumFractionDigits:d})}
 function show(h){var o=$('out');o.innerHTML=h;o.classList.add('on');o.scrollIntoView({behavior:'smooth',block:'nearest'})}
 function copyOut(){var o=$('out');if(!o||!o.innerText.trim())return;(navigator.clipboard?navigator.clipboard.writeText(o.innerText):Promise.reject()).then(function(){var b=event.target,t=b.textContent;b.textContent='تم النسخ';setTimeout(function(){b.textContent=t},1200)}).catch(function(){})}
 document.addEventListener('DOMContentLoaded',function(){
@@ -12,3 +13,46 @@ var s=$('q');if(s){var cat='';var cs=document.querySelectorAll('.chip');
 function flt(){var q=s.value.trim();document.querySelectorAll('#tg .tc').forEach(function(c){var ok=(!q||c.textContent.indexOf(q)>-1)&&(!cat||c.dataset.cat==cat);c.style.display=ok?'':'none'})}
 s.oninput=flt;cs.forEach(function(c){c.onclick=function(){cs.forEach(function(x){x.classList.remove('on')});c.classList.add('on');cat=c.dataset.cat||'';flt()}})}
 });
+(function(){
+var LS=window.localStorage;function g(k){try{return LS.getItem(k)}catch(e){return null}}function st(k,v){try{LS.setItem(k,v)}catch(e){}}
+if(g('ad_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');
+var TI=window.TI||[];
+function page(){var p=location.pathname.split('/').pop().replace('.html','');return p}
+document.addEventListener('DOMContentLoaded',function(){
+var hd=document.querySelector('header.top .wrap'),bg=document.querySelector('.burger');
+if(hd){var bx=document.createElement('div');bx.className='tbx';
+bx.innerHTML='<button type="button" id="tb-s" aria-label="بحث (Ctrl+K)" title="بحث ( / )">🔍</button><button type="button" id="tb-d" aria-label="الوضع الداكن" title="الوضع الداكن">🌓</button><button type="button" id="tb-n" aria-label="الأرقام العربية" title="أرقام عربية / إنجليزية">١٢٣</button>';
+hd.insertBefore(bx,bg);
+document.getElementById('tb-d').onclick=function(){var d=document.documentElement.getAttribute('data-theme')==='dark';if(d){document.documentElement.removeAttribute('data-theme');st('ad_theme','light')}else{document.documentElement.setAttribute('data-theme','dark');st('ad_theme','dark')}};
+document.getElementById('tb-n').onclick=function(){st('ad_dig',g('ad_dig')==='ar'?'en':'ar');var o=$('out');if(o&&o.innerText.trim()&&window.calc)try{calc()}catch(e){}};
+document.getElementById('tb-s').onclick=openP}
+// palette
+var pal,pin,pl,sel=0,cur=[];
+function build(){pal=document.createElement('div');pal.className='pal';pal.innerHTML='<div class="pb"><input type="search" id="pin" placeholder="ابحث عن أداة... (Esc للإغلاق)" aria-label="بحث"><div class="pl" id="pl"></div></div>';document.body.appendChild(pal);pin=pal.querySelector('#pin');pl=pal.querySelector('#pl');
+pal.onclick=function(e){if(e.target===pal)closeP()};pin.oninput=rend;
+pin.onkeydown=function(e){if(e.key==='ArrowDown'){sel=Math.min(sel+1,cur.length-1);hl();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);hl();e.preventDefault()}else if(e.key==='Enter'&&cur[sel]){location.href=cur[sel].id+'.html'}else if(e.key==='Escape')closeP()}}
+function nrm(s){return (s||'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[\u064B-\u0652]/g,'').toLowerCase()}
+function rend(){var q=nrm(pin.value.trim());cur=TI.filter(function(t){return !q||nrm(t.title+' '+t.short+' '+t.cat).indexOf(q)>-1});if(!q){var r=recents();cur.sort(function(a,b){return (r[b.id]||0)-(r[a.id]||0)})}sel=0;pl.innerHTML=cur.slice(0,8).map(function(t,i){return '<a href="'+t.id+'.html" class="pi'+(i?'':' on')+'"><span>'+t.icon+'</span><b>'+t.title+'</b><small>'+t.cat+'</small></a>'}).join('')||'<p class="pe">لا نتائج. جرّب كلمة أخرى.</p>'}
+function hl(){var a=pl.querySelectorAll('.pi');a.forEach(function(x,i){x.classList.toggle('on',i===sel)});if(a[sel])a[sel].scrollIntoView({block:'nearest'})}
+function openP(){if(!pal)build();pal.classList.add('on');pin.value='';rend();setTimeout(function(){pin.focus()},30)}
+function closeP(){pal&&pal.classList.remove('on')}
+document.addEventListener('keydown',function(e){var t=e.target.tagName,ed=t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||e.target.isContentEditable;
+if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openP()}else if(e.key==='/'&&!ed){e.preventDefault();openP()}else if(e.key==='Escape')closeP()});
+// recents
+function recents(){try{return JSON.parse(g('ad_rec')||'{}')}catch(e){return {}}}
+var id=page(),known=TI.filter(function(t){return t.id===id})[0];
+if(known){var r=recents();r[id]=(r[id]||0)+1;r._last=(r._last||[]).filter?undefined:undefined;st('ad_rec',JSON.stringify(r));var l=[];try{l=JSON.parse(g('ad_last')||'[]')}catch(e){}l=[id].concat(l.filter(function(x){return x!==id})).slice(0,6);st('ad_last',JSON.stringify(l))}
+var tg=$('tg');if(tg){var l2=[];try{l2=JSON.parse(g('ad_last')||'[]')}catch(e){}
+var items=l2.map(function(i){return TI.filter(function(t){return t.id===i})[0]}).filter(Boolean);
+if(items.length){var h=document.querySelector('#tools'),sec=document.createElement('div');sec.innerHTML='<h2 class="sec">🕘 أدواتك الأخيرة</h2><div class="grid">'+items.slice(0,4).map(function(t){return '<a class="tc" href="'+t.id+'.html"><span class="ic">'+t.icon+'</span><b>'+t.title+'</b><span class="d">'+t.short+'</span></a>'}).join('')+'</div>';h.parentNode.insertBefore(sec,h)}}
+// share button + persisted prices
+var bt=document.querySelector('.btns');if(bt&&$('out')){var sb=document.createElement('button');sb.type='button';sb.className='btn ghost';sb.textContent='مشاركة النتيجة';
+sb.onclick=function(){var o=$('out');if(!o||!o.innerText.trim()){return}var tx=document.title.split('|')[0].trim()+'\n'+o.innerText.replace(/\n{2,}/g,'\n').trim()+'\n'+location.href.split('#')[0];
+if(navigator.share){navigator.share({title:document.title,text:tx}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(tx),'_blank','noopener')}};bt.appendChild(sb)}
+['gp','sp'].forEach(function(k){var el=$(k);if(el&&id==='zakat'){var v=g('ad_'+k);if(v&&!el.value)el.value=v;el.addEventListener('change',function(){st('ad_'+k,el.value)});}});
+if(id==='zakat'){var gp=$('gp');if(gp){var n=document.createElement('p');n.className='note';n.textContent='سعر الذهب والفضة يتغير يوميًا، أدخله بنفسك من آخر سعر عندك وسنتذكره للمرة القادمة على جهازك فقط.';gp.parentNode.insertBefore(n,gp.nextSibling)}}
+// PWA
+var m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.appendChild(m);
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
+});
+})();
