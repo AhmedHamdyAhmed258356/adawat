@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الزكاة | أدوات يومية</title><meta name="description" content="احسب زكاة مالك والذهب والفضة بسهولة. أدخل المبلغ وسعر جرام الذهب وشاهد المقدار الواجب إخراجه (2.5٪) إذا بلغ النصاب.">
+<link rel="canonical" href="https://ahmedhamdyahmed258356.github.io/adawat/zakat.html"><meta property="og:title" content="حاسبة الزكاة"><meta property="og:description" content="احسب زكاة مالك والذهب والفضة بسهولة. أدخل المبلغ وسعر جرام الذهب وشاهد المقدار الواجب إخراجه (2.5٪) إذا بلغ النصاب."><meta property="og:locale" content="ar_AR">
+<link rel="stylesheet" href="style.css">
+<!--ADSENSE-->
+</head><body><header><a href="./">أدوات يومية</a></header><main><div class="card"><h1>حاسبة الزكاة على المال والذهب والفضة</h1><label>النقد والمدخرات (بالجنيه أو أي عملة)<input type="number" id="cash" min="0" value="0"></label>
+<label>وزن الذهب (جرام)<input type="number" id="gold" min="0" value="0"></label>
+<label>سعر جرام الذهب عيار 24 اليوم<input type="number" id="gp" min="0" value="0"></label>
+<label>الديون المستحقة عليك الآن (تُخصم)<input type="number" id="debt" min="0" value="0"></label>
+<button onclick="calc()">احسب الزكاة</button>
+<div id="out" class="out"></div></div><div class="card"><h2>كيف تُحسب الزكاة؟</h2><p>الزكاة على المال 2.5٪ من المال الذي مرّ عليه عام هجري كامل وبلغ النصاب. النصاب المعتمد هنا هو ما يعادل 85 جرام ذهب عيار 24. الحاسبة تقديرية، وللحالات الخاصة اسأل أهل العلم أو دار الإفتاء.</p></div><script>function calc(){var c=+cash.value,g=+gold.value,p=+gp.value,d=+debt.value;
+var total=c+g*p-d;var nisab=85*p;var o=document.getElementById('out');
+if(p<=0){o.innerHTML='أدخل سعر جرام الذهب عيار 24 لحساب النصاب.';return;}
+if(total<nisab){o.innerHTML='إجمالي مالك الصافي: <b>'+total.toFixed(2)+'</b><br>النصاب (85 جرام ذهب): <b>'+nisab.toFixed(2)+'</b><br>لم يبلغ النصاب، فلا زكاة عليك الآن.';}
+else{o.innerHTML='إجمالي مالك الصافي: <b>'+total.toFixed(2)+'</b><br>النصاب: <b>'+nisab.toFixed(2)+'</b><br>الزكاة الواجبة (2.5٪): <b>'+(total*0.025).toFixed(2)+'</b>';}}</script></main>
+<footer><a href="./">كل الأدوات</a> · <a href="about.html">عن الموقع</a> · <a href="privacy.html">سياسة الخصوصية</a></footer></body></html>
