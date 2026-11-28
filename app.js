@@ -1,3 +1,5 @@
+var DK=["اللهم صلِّ وسلِّم على نبينا محمد ﷺ","سبحان الله وبحمده، سبحان الله العظيم","أستغفر الله العظيم وأتوب إليه","لا حول ولا قوة إلا بالله","لا إله إلا الله وحده لا شريك له","حسبي الله لا إله إلا هو عليه توكلت","رب اشرح لي صدري ويسر لي أمري"];
+document.addEventListener("DOMContentLoaded",function(){var d=document.getElementById("dk");if(d)d.textContent=DK[Math.floor(Date.now()/3600000)%DK.length]});
 var $=function(i){return document.getElementById(i)};
 function num(i){return parseFloat($(i).value)}
 function fmt(x,d){d=d===undefined?2:d;return Number(x).toLocaleString('en-US',{maximumFractionDigits:d})}
