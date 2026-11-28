@@ -178,3 +178,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #8b
 .en-mode body{font-family:'Inter','Segoe UI',Roboto,Arial,sans-serif}
 .en-mode .sec:before{order:0}
 body{top:0!important}.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}.goog-text-highlight{background:none!important;box-shadow:none!important}
+.ib{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:60;background:#1e1b4b;color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;box-shadow:0 8px 28px rgba(0,0,0,.28);max-width:calc(100% - 24px);font-size:15px;line-height:1.5}
+.ib button{font:inherit;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.ib .go{background:#fff;color:#4338ca;font-weight:700}.ib .x{background:transparent;color:#cbd5e1;padding:10px}
+.ib-link{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0}
