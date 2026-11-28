@@ -55,6 +55,16 @@ if(id==='zakat'){var gp=$('gp');if(gp){var n=document.createElement('p');n.class
 // PWA
 var m=document.createElement('link');m.rel='manifest';m.href='manifest.webmanifest';document.head.appendChild(m);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(function(){});
+var sa=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+var dp=null,ibe=null;
+function ibx(){if(ibe){ibe.remove();ibe=null}}
+function ib(msg,btn,fn){if(ibe||sa)return;if(g('ib_off'))return;ibe=document.createElement('div');ibe.className='ib notranslate';ibe.innerHTML='<span>'+msg+'</span>';if(btn){var b=document.createElement('button');b.className='go';b.textContent=btn;b.onclick=function(){fn();ibx()};ibe.appendChild(b)}var x=document.createElement('button');x.className='x';x.setAttribute('aria-label','إغلاق');x.textContent='✕';x.onclick=function(){st('ib_off','1');ibx()};ibe.appendChild(x);document.body.appendChild(ibe)}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;setTimeout(function(){ib('ثبّت «أدوات يومية» كتطبيق على جهازك، مجانًا وبدون متجر','تثبيت',function(){dp.prompt();dp=null})},4000);var f=document.querySelector('footer .cp');if(f&&!document.getElementById('instl')){var a=document.createElement('p');a.innerHTML='<button class="ib-link" id="instl">ثبّت الموقع كتطبيق</button>';f.parentNode.insertBefore(a,f);document.getElementById('instl').onclick=function(){if(dp){dp.prompt();dp=null}}}});
+window.addEventListener('appinstalled',function(){ibx();st('ib_off','1')});
+var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(ios&&!sa&&!/crios|fxios/i.test(ua)){setTimeout(function(){ib('على الآيفون: اضغط زر المشاركة ⎋ ثم «إضافة إلى الشاشة الرئيسية» لتثبيت الموقع كتطبيق')},6000)}
+else if(ios&&!sa){setTimeout(function(){ib('لتثبيت الموقع كتطبيق على الآيفون: افتحه في Safari ثم المشاركة ⎋ ثم «إضافة إلى الشاشة الرئيسية»')},6000)}
+
 });
 })();
 
