@@ -21,10 +21,10 @@ function page(){var p=location.pathname.split('/').pop().replace('.html','');ret
 document.addEventListener('DOMContentLoaded',function(){
 var hd=document.querySelector('header.top .wrap'),bg=document.querySelector('.burger');
 if(hd){var bx=document.createElement('div');bx.className='tbx';
-bx.innerHTML='<button type="button" id="tb-s" aria-label="بحث (Ctrl+K)" title="بحث ( / )">🔍</button><button type="button" id="tb-d" aria-label="الوضع الداكن" title="الوضع الداكن">🌓</button><button type="button" id="tb-n" aria-label="الأرقام العربية" title="تبديل شكل الأرقام في النتائج: ١٢٣ أو 123">١٢٣</button><button type="button" id="tb-l" aria-label="English" title="Translate the site to English">EN</button>';
+bx.innerHTML='<button type="button" id="tb-s" aria-label="بحث (Ctrl+K)" title="بحث ( / )">🔍</button><button type="button" id="tb-d" aria-label="الوضع الداكن" title="الوضع الداكن">🌓</button><button type="button" id="tb-l" aria-label="English" title="Translate the site to English">EN</button>';
 hd.insertBefore(bx,bg);
 document.getElementById('tb-d').onclick=function(){var d=document.documentElement.getAttribute('data-theme')==='dark';if(d){document.documentElement.removeAttribute('data-theme');st('ad_theme','light')}else{document.documentElement.setAttribute('data-theme','dark');st('ad_theme','dark')}};
-document.getElementById('tb-n').onclick=function(){st('ad_dig',g('ad_dig')==='ar'?'en':'ar');var o=$('out');if(o&&o.innerText.trim()&&window.calc)try{calc()}catch(e){}};
+try{localStorage.removeItem('ad_dig')}catch(e){}
 document.getElementById('tb-s').onclick=openP;
 var tl=document.getElementById('tb-l');if(tl){tl.onclick=function(){var on=/googtrans=\/ar\/en/.test(document.cookie);if(on){document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain='+location.hostname}else{document.cookie='googtrans=/ar/en;path=/'}location.reload()}}}
 // palette
