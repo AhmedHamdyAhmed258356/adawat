@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة مؤشر كتلة الجسم | أدوات يومية</title><meta name="description" content="احسب مؤشر كتلة الجسم من وزنك وطولك وتعرف هل وزنك طبيعي أو زائد أو ناقص.">
+<link rel="canonical" href="https://ahmedhamdyahmed258356.github.io/adawat/bmi.html"><meta property="og:title" content="حاسبة مؤشر كتلة الجسم"><meta property="og:description" content="احسب مؤشر كتلة الجسم من وزنك وطولك وتعرف هل وزنك طبيعي أو زائد أو ناقص."><meta property="og:locale" content="ar_AR">
+<link rel="stylesheet" href="style.css">
+<!--ADSENSE-->
+</head><body><header><a href="./">أدوات يومية</a></header><main><div class="card"><h1>حاسبة مؤشر كتلة الجسم BMI</h1><label>الوزن (كجم)<input type="number" id="w"></label><label>الطول (سم)<input type="number" id="h"></label>
+<button onclick="calc()">احسب</button><div id="out" class="out"></div></div><div class="card"><h2>تصنيف المؤشر</h2><p>أقل من 18.5 نقص، من 18.5 إلى 24.9 طبيعي، من 25 إلى 29.9 زيادة، 30 فأكثر سمنة. المؤشر تقدير عام ولا يغني عن استشارة الطبيب.</p></div><script>function calc(){var w=+document.getElementById('w').value,h=+document.getElementById('h').value/100,o=document.getElementById('out');
+if(!w||!h){o.innerHTML='أدخل الوزن والطول.';return;}var b=w/(h*h);var c=b<18.5?'نقص في الوزن':b<25?'وزن طبيعي':b<30?'وزن زائد':'سمنة';
+o.innerHTML='مؤشر كتلة جسمك: <b>'+b.toFixed(1)+'</b><br>التصنيف: <b>'+c+'</b><br>الوزن الطبيعي لطولك: من <b>'+(18.5*h*h).toFixed(1)+'</b> إلى <b>'+(24.9*h*h).toFixed(1)+'</b> كجم';}</script></main>
+<footer><a href="./">كل الأدوات</a> · <a href="about.html">عن الموقع</a> · <a href="privacy.html">سياسة الخصوصية</a></footer></body></html>
