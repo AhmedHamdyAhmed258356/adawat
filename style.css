@@ -53,3 +53,14 @@ footer.ft{margin-top:50px;background:#1e1b4b;color:#c7d2fe;padding:34px 0 20px;f
 footer.ft a{color:#e0e7ff}footer.ft .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
 footer.ft h4{margin:0 0 8px;color:#fff}footer.ft li{list-style:none}footer.ft ul{padding:0;margin:0}
 .cp{text-align:center;margin-top:20px;opacity:.7}
+.tbx{display:flex;gap:6px;margin-inline-start:auto;margin-inline-end:10px}.tbx button{background:none;border:1px solid var(--bd);border-radius:10px;padding:4px 10px;font:inherit;cursor:pointer;color:var(--tx);font-size:.95rem}.tbx button:hover{border-color:var(--p)}
+.pal{display:none;position:fixed;inset:0;background:#0008;z-index:99;align-items:flex-start;justify-content:center;padding-top:12vh}.pal.on{display:flex}
+.pb{background:var(--card);border-radius:16px;width:min(560px,92vw);padding:12px;box-shadow:0 20px 50px #0006}.pb input{font-size:1.05rem}
+.pl{margin-top:8px;max-height:50vh;overflow:auto}.pi{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;color:var(--tx)}.pi:hover,.pi.on{background:#eef2ff;text-decoration:none}.pi b{flex:1}.pi small{color:var(--mut)}.pe{text-align:center;color:var(--mut)}
+:root[data-theme=dark]{--bg:#0f172a;--tx:#e2e8f0;--mut:#94a3b8;--card:#1e293b;--bd:#334155;--p:#a5b4fc}
+[data-theme=dark] header.top,[data-theme=dark] nav.main,[data-theme=dark] .feat div,[data-theme=dark] details{background:var(--card)}
+[data-theme=dark] input,[data-theme=dark] select,[data-theme=dark] textarea{background:#0f172a;border-color:#475569;color:var(--tx)}
+[data-theme=dark] .out{background:#0f172a}[data-theme=dark] th,[data-theme=dark] .btn.ghost,[data-theme=dark] .tc em,[data-theme=dark] .pi:hover,[data-theme=dark] .pi.on{background:#312e81;color:#e0e7ff}
+[data-theme=dark] .dk{background:#1e1b4b;color:#c7d2fe;border-color:#312e81}[data-theme=dark] .note{background:#422006;color:#fde68a}[data-theme=dark] .sup{background:#052e16;border-color:#14532d}
+[data-theme=dark] .row.ok b{color:#6ee7b7}[data-theme=dark] .tc:hover{border-color:#6366f1}[data-theme=dark] a{color:#a5b4fc}[data-theme=dark] .btn{color:#fff}
+@media(max-width:720px){.tbx{margin-inline-end:6px}.tbx button{padding:4px 7px}}
