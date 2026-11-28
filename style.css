@@ -71,3 +71,4 @@ footer.ft h4{margin:0 0 8px;color:#fff}footer.ft li{list-style:none}footer.ft ul
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media print{header.top,.dk,footer.ft,.btns,.pal{display:none!important}body{background:#fff}}
 .btn{display:inline-block}a.btn{color:#fff;text-decoration:none}
+.burger{color:var(--tx)}.sup p{line-height:2.2}.ip{margin:0 4px}
