@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة العمر | أدوات يومية</title><meta name="description" content="احسب عمرك بالسنين والشهور والأيام بدقة، مع عدد الأيام الباقية على عيد ميلادك القادم.">
+<link rel="canonical" href="https://ahmedhamdyahmed258356.github.io/adawat/age.html"><meta property="og:title" content="حاسبة العمر"><meta property="og:description" content="احسب عمرك بالسنين والشهور والأيام بدقة، مع عدد الأيام الباقية على عيد ميلادك القادم."><meta property="og:locale" content="ar_AR">
+<link rel="stylesheet" href="style.css">
+<!--ADSENSE-->
+</head><body><header><a href="./">أدوات يومية</a></header><main><div class="card"><h1>حاسبة العمر بالميلادي والهجري</h1><label>تاريخ الميلاد<input type="date" id="b"></label>
+<button onclick="calc()">احسب عمري</button>
+<div id="out" class="out"></div></div><div class="card"><h2>عن الحاسبة</h2><p>تحسب العمر من تاريخ ميلادك حتى اليوم وتعرض عدد الأيام الكلي وموعد عيد الميلاد القادم وتاريخ ميلادك بالتقويم الهجري (أم القرى).</p></div><script>function calc(){var v=document.getElementById('b').value;var o=document.getElementById('out');if(!v){o.innerHTML='اختر تاريخ الميلاد.';return;}
+var b=new Date(v),t=new Date();if(b>t){o.innerHTML='تاريخ الميلاد في المستقبل.';return;}
+var y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();
+if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate();}if(m<0){y--;m+=12;}
+var days=Math.floor((t-b)/864e5);var nb=new Date(t.getFullYear(),b.getMonth(),b.getDate());if(nb<=t)nb.setFullYear(t.getFullYear()+1);
+var left=Math.ceil((nb-t)/864e5);
+var h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{year:'numeric',month:'long',day:'numeric'}).format(b);
+o.innerHTML='عمرك: <b>'+y+'</b> سنة و <b>'+m+'</b> شهر و <b>'+d+'</b> يوم<br>إجمالي الأيام: <b>'+days+'</b><br>الباقي على عيد ميلادك: <b>'+left+'</b> يوم<br>تاريخ ميلادك بالهجري: <b>'+h+'</b>';}</script></main>
+<footer><a href="./">كل الأدوات</a> · <a href="about.html">عن الموقع</a> · <a href="privacy.html">سياسة الخصوصية</a></footer></body></html>
