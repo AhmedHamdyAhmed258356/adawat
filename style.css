@@ -134,3 +134,19 @@ footer.ft h4{color:#fff;font-size:1.05rem}footer.ft li{margin:4px 0}
 [data-theme=dark] .tc b{color:#fff}[data-theme=dark] nav.main a{color:#cbd5e1}[data-theme=dark] nav.main a:hover{background:#1c2250}
 [data-theme=dark] .tc .ic{background:linear-gradient(135deg,#2a2370,#0e4a63)}
 @media(max-width:720px){nav.main{top:68px;background:#fff;box-shadow:0 20px 30px #0b102022}[data-theme=dark] nav.main{background:#12172e}nav.main a{border-radius:0}.sec{font-size:1.35rem}}
+/* results, popular, buttons */
+.out{background:linear-gradient(180deg,#f7f5ff,#f0fbff);border:1px solid #d9d2ff;border-radius:20px;padding:18px 20px;box-shadow:inset 0 1px 0 #fff}
+.row{padding:12px 0;font-size:1rem}
+.row.big{display:block;text-align:center;font-size:1rem;color:var(--mut);padding:10px 0 14px;border-bottom:1px solid #ddd8fb}
+.row.big b{display:block;font-size:clamp(2rem,7vw,3rem);line-height:1.3;margin-top:2px;background:linear-gradient(135deg,var(--p),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.row.ok b{color:#047857;-webkit-text-fill-color:#047857}
+.btns .btn,.btn{min-height:48px;padding:12px 26px;font-size:1rem}
+.btn.ghost{background:#fff;color:var(--p);border:1px solid #d9d2ff;box-shadow:none}.btn.ghost:hover{background:#f1eeff;box-shadow:0 6px 16px #5b3df522}
+.pop{margin-top:34px;padding:22px;border-radius:26px;background:linear-gradient(135deg,#f1eeff,#e7f9fd);border:1px solid #ddd8fb}
+.pop .sec{margin-top:0}
+.pop .grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pop .tc{border-color:#ddd8fb}
+.pop .star{position:absolute;top:14px;inset-inline-end:16px;font-size:.78rem;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--p),#7c5cff);border-radius:99px;padding:1px 10px}
+footer.ft:before{background:linear-gradient(90deg,var(--p),var(--p2))}
+[data-theme=dark] .out{background:#12172e;border-color:#2b3260}[data-theme=dark] .pop{background:#12172e;border-color:#2b3260}[data-theme=dark] .btn.ghost{background:#1c2250;color:#e0e7ff;border-color:#2b3260}[data-theme=dark] .row.big{color:#94a3b8;border-color:#2b3260}
+@media(max-width:640px){.pop{padding:14px;border-radius:20px}.btns .btn{flex:1 1 140px;text-align:center}}
