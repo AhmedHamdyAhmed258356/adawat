@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة النسبة المئوية | أدوات يومية</title><meta name="description" content="احسب النسبة المئوية بثلاث طرق: كم تساوي نسبة من رقم، كم نسبة رقم من آخر، والزيادة أو النقص بين رقمين.">
+<link rel="canonical" href="https://ahmedhamdyahmed258356.github.io/adawat/percentage.html"><meta property="og:title" content="حاسبة النسبة المئوية"><meta property="og:description" content="احسب النسبة المئوية بثلاث طرق: كم تساوي نسبة من رقم، كم نسبة رقم من آخر، والزيادة أو النقص بين رقمين."><meta property="og:locale" content="ar_AR">
+<link rel="stylesheet" href="style.css">
+<!--ADSENSE-->
+</head><body><header><a href="./">أدوات يومية</a></header><main><div class="card"><h1>حاسبة النسبة المئوية</h1><h2>1) كم يساوي X٪ من Y</h2>
+<label>النسبة ٪<input type="number" id="a1"></label><label>الرقم<input type="number" id="b1"></label>
+<h2>2) الرقم X يمثل كم ٪ من Y</h2>
+<label>X<input type="number" id="a2"></label><label>Y<input type="number" id="b2"></label>
+<h2>3) نسبة الزيادة أو النقص من X إلى Y</h2>
+<label>من X<input type="number" id="a3"></label><label>إلى Y<input type="number" id="b3"></label>
+<button onclick="calc()">احسب</button><div id="out" class="out"></div></div><div class="card"><h2>قوانين النسبة المئوية</h2><p>الجزء = النسبة ÷ 100 × الرقم. والنسبة = الجزء ÷ الكل × 100. والزيادة أو النقص = (الجديد − القديم) ÷ القديم × 100. مفيد لحساب الخصومات والضريبة والدرجات.</p></div><script>function calc(){var r=[];var g=function(i){return document.getElementById(i).value};
+if(g('a1')!==''&&g('b1')!=='')r.push(g('a1')+'٪ من '+g('b1')+' = <b>'+(g('a1')*g('b1')/100).toFixed(2)+'</b>');
+if(g('a2')!==''&&+g('b2')!==0&&g('b2')!=='')r.push(g('a2')+' تمثل <b>'+(g('a2')/g('b2')*100).toFixed(2)+'٪</b> من '+g('b2'));
+if(g('a3')!==''&&+g('a3')!==0&&g('b3')!==''){var c=(g('b3')-g('a3'))/g('a3')*100;r.push((c>=0?'زيادة':'نقص')+' بنسبة <b>'+Math.abs(c).toFixed(2)+'٪</b>');}
+document.getElementById('out').innerHTML=r.length?r.join('<br>'):'املأ حقلين على الأقل في أي قسم.';}</script></main>
+<footer><a href="./">كل الأدوات</a> · <a href="about.html">عن الموقع</a> · <a href="privacy.html">سياسة الخصوصية</a></footer></body></html>
