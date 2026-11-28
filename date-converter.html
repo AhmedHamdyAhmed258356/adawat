@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محول التاريخ هجري وميلادي | أدوات يومية</title><meta name="description" content="حوّل أي تاريخ ميلادي إلى هجري، أو هجري إلى ميلادي، بالتقويم الهجري أم القرى وتاريخ اليوم بالهجري.">
+<link rel="canonical" href="https://ahmedhamdyahmed258356.github.io/adawat/date-converter.html"><meta property="og:title" content="محول التاريخ هجري وميلادي"><meta property="og:description" content="حوّل أي تاريخ ميلادي إلى هجري، أو هجري إلى ميلادي، بالتقويم الهجري أم القرى وتاريخ اليوم بالهجري."><meta property="og:locale" content="ar_AR">
+<link rel="stylesheet" href="style.css">
+<!--ADSENSE-->
+</head><body><header><a href="./">أدوات يومية</a></header><main><div class="card"><h1>محول التاريخ من ميلادي إلى هجري والعكس</h1><p>تاريخ اليوم بالهجري: <b id="today"></b></p>
+<h2>ميلادي إلى هجري</h2><label>التاريخ الميلادي<input type="date" id="g"></label>
+<h2>هجري إلى ميلادي</h2><label>السنة الهجرية<input type="number" id="hy" placeholder="1448"></label>
+<label>الشهر (1 إلى 12)<input type="number" id="hm" min="1" max="12"></label>
+<label>اليوم<input type="number" id="hd" min="1" max="30"></label>
+<button onclick="calc()">حوّل</button><div id="out" class="out"></div></div><div class="card"><h2>عن التقويم الهجري</h2><p>يعتمد المحول تقويم أم القرى. قد يختلف يوم أو يومان عن إعلان رؤية الهلال في بلدك.</p></div><script>var F=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{year:'numeric',month:'long',day:'numeric'});
+var P=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric',month:'numeric',day:'numeric'});
+var G=new Intl.DateTimeFormat('ar-EG',{year:'numeric',month:'long',day:'numeric'});
+document.getElementById('today').textContent=F.format(new Date());
+function calc(){var o=document.getElementById('out'),r=[];
+if(g.value){r.push('الهجري: <b>'+F.format(new Date(g.value+'T12:00:00'))+'</b>');}
+if(hy.value&&hm.value&&hd.value){var var found=null,t=new Date(Date.UTC(+hy.value+578,0,1,12));
+for(var i=0;i<1100&&!found;i++){var p=P.formatToParts(t),m={};p.forEach(function(x){m[x.type]=x.value});
+if(+m.year==+hy.value&&+m.month==+hm.value&&+m.day==+hd.value)found=new Date(t);t=new Date(t.getTime()+864e5);}
+r.push(found?'الميلادي: <b>'+G.format(found)+'</b>':'تاريخ هجري غير صالح.');}
+o.innerHTML=r.length?r.join('<br>'):'أدخل تاريخاً للتحويل.';}</script></main>
+<footer><a href="./">كل الأدوات</a> · <a href="about.html">عن الموقع</a> · <a href="privacy.html">سياسة الخصوصية</a></footer></body></html>
