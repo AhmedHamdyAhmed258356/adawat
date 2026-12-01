@@ -59,11 +59,10 @@ var sa=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navi
 var dp=null,ibe=null;
 function ibx(){if(ibe){ibe.remove();ibe=null}}
 function ib(msg,btn,fn){if(ibe||sa)return;if(g('ib_off'))return;ibe=document.createElement('div');ibe.className='ib notranslate';ibe.innerHTML='<span>'+msg+'</span>';if(btn){var b=document.createElement('button');b.className='go';b.textContent=btn;b.onclick=function(){fn();ibx()};ibe.appendChild(b)}var x=document.createElement('button');x.className='x';x.setAttribute('aria-label','إغلاق');x.textContent='✕';x.onclick=function(){st('ib_off','1');ibx()};ibe.appendChild(x);document.body.appendChild(ibe)}
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;setTimeout(function(){ib('ثبّت «أدوات يومية» كتطبيق على جهازك، مجانًا وبدون متجر','تثبيت',function(){dp.prompt();dp=null})},45000);var f=document.querySelector('footer .cp');if(f&&!document.getElementById('instl')){var a=document.createElement('p');a.innerHTML='<button class="ib-link" id="instl">ثبّت الموقع كتطبيق</button>';f.parentNode.insertBefore(a,f);document.getElementById('instl').onclick=function(){if(dp){dp.prompt();dp=null}}}});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var f=document.querySelector('footer .cp');if(f&&!document.getElementById('instl')){var a=document.createElement('p');a.innerHTML='<button class="ib-link" id="instl">ثبّت الموقع كتطبيق</button>';f.parentNode.insertBefore(a,f);document.getElementById('instl').onclick=function(){if(dp){dp.prompt();dp=null}}}});
 window.addEventListener('appinstalled',function(){ibx();st('ib_off','1')});
 var ua=navigator.userAgent,ios=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(ios&&!sa&&!/crios|fxios/i.test(ua)){setTimeout(function(){ib('على الآيفون: اضغط زر المشاركة ⎋ ثم «إضافة إلى الشاشة الرئيسية» لتثبيت الموقع كتطبيق')},40000)}
-else if(ios&&!sa){setTimeout(function(){ib('لتثبيت الموقع كتطبيق على الآيفون: افتحه في Safari ثم المشاركة ⎋ ثم «إضافة إلى الشاشة الرئيسية»')},40000)}
+if(ios&&!sa){var ff=document.querySelector('footer .cp');if(ff&&!document.getElementById('instios')){var ip=document.createElement('p');var im=/crios|fxios/i.test(ua)?'لتثبيت الموقع كتطبيق على الآيفون: افتحه في Safari ثم المشاركة ⎋ ثم «إضافة إلى الشاشة الرئيسية»':'على الآيفون: اضغط زر المشاركة ⎋ ثم «إضافة إلى الشاشة الرئيسية» لتثبيت الموقع كتطبيق';ip.innerHTML='<button class="ib-link" id="instios" aria-expanded="false">كيف أثبّت الموقع كتطبيق؟</button><span id="instiosm" hidden> '+im+'</span>';ff.parentNode.insertBefore(ip,ff);document.getElementById('instios').onclick=function(){var m=document.getElementById('instiosm');m.hidden=!m.hidden;this.setAttribute('aria-expanded',String(!m.hidden))}}}
 
 });
 })();
@@ -76,3 +75,4 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.getElemen
 var d=document.createElement('div');d.id='google_translate_element';d.style.display='none';document.body.appendChild(d);
 window.gtInit=function(){new google.translate.TranslateElement({pageLanguage:'ar',includedLanguages:'en,ar',autoDisplay:false},'google_translate_element')};
 var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';document.body.appendChild(s)})}}catch(x){}})();
+
