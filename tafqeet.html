@@ -42,9 +42,9 @@ parts.push(w);}
 return parts.join(' و');}
 function unit(n,f){var r=n%100;if(n===2)return f[1];if(r===0||r===1||r===2)return f[0];if(r>=3&&r<=10)return f[2];return f[3];}
 function phrase(n,f){if(n===1)return f[0];if(n===2)return f[1];return words(n)+' '+unit(n,f);}
-function calc(){var v=$('amt').value;if(v===''||isNaN(+v)){show('أدخل المبلغ.');return;}
-if(+v<0){show('أدخل مبلغًا موجبًا.');return;}
-var a=+v;if(a>=1e12){show('المبلغ كبير جدًا (الحد الأقصى أقل من تريليون).');return;}
+function calc(){var v=$('amt').value,n=parseFloat(v);if(v===''||isNaN(n)){show('أدخل المبلغ.');return;}
+if(n<0){show('أدخل مبلغًا موجبًا.');return;}
+var a=n;if(a>=1e12){show('المبلغ كبير جدًا (الحد الأقصى أقل من تريليون).');return;}
 var c=CUR[$('cur').value],whole=Math.floor(a+1e-9),fr=Math.round((a-whole)*100);if(fr===100){whole+=1;fr=0;}
 var t='';if(whole>0||fr===0)t=phrase(whole,c[0]);
 if(fr>0)t+=(t?' و':'')+phrase(fr,c[1]);
