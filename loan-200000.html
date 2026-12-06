@@ -68,12 +68,18 @@
 function fmt(v){return v.toLocaleString('en-US',{maximumFractionDigits:0});}
 function apr(P, m, n){var lo=1e-9, hi=0.5, mid, pv;for(var i=0;i<200;i++){mid=(lo+hi)/2;
 pv=m*(1-Math.pow(1+mid,-n))/mid; if(pv>P){lo=mid;}else{hi=mid;}}return (Math.pow(1+lo,12)-1)*100;}
+function N(v){v=String(v==null?'':v).replace(/[٠-٩]/g,function(c){return String.fromCharCode(48+c.charCodeAt(0)-1632)}).replace(/[۰-۹]/g,function(c){return String.fromCharCode(48+c.charCodeAt(0)-1776)}).replace(/٫/g,'.').replace(/[٬،\s %٪]/g,'');if(/^-?\d+,\d{1,2}$/.test(v))v=v.replace(',','.');v=v.replace(/,/g,'').replace(/[^0-9.\-]/g,'');var m=v.match(/^-?\d*\.?\d*/);return m?m[0]:''}
+function val(id){return N(document.getElementById(id).value)}
 function calc(){
- var P=parseFloat(document.getElementById('P').value);
- var r=parseFloat(document.getElementById('R').value);
- var y=parseFloat(document.getElementById('Y').value);
+ var P=parseFloat(val('P'));
+ var r=parseFloat(val('R'));
+ var y=parseFloat(val('Y'));
  var out=document.getElementById('out');
- if(!isFinite(P)||!isFinite(r)||!isFinite(y)||P<=0||r<0||y<=0){out.innerHTML='<p class="note">اكتب مبلغ أكبر من صفر، ومعدل 0 أو أكثر، ومدة أكبر من صفر.</p>';return;}
+ var bad=[];
+ if(!isFinite(P)||P<=0)bad.push('مبلغ القرض');
+ if(!isFinite(r)||r<0)bad.push('الفايدة السنوية');
+ if(!isFinite(y)||y<=0)bad.push('المدة بالسنوات');
+ if(bad.length){out.innerHTML='<p class="note" style="color:#b91c1c;font-weight:700">راجع الخانات دي: '+bad.join(' و ')+'. اكتب أرقام بس، مثال: 100000 أو 22.5.</p>';out.classList.add('on');out.style.scrollMarginTop='80px';out.scrollIntoView({behavior:'smooth',block:'start'});return;}
  var n=Math.round(y*12), i=r/100/12;
  var dm = (i===0)? P/n : P*i/(1-Math.pow(1+i,-n));
  var dt = dm*n;
@@ -84,6 +90,7 @@ function calc(){
  '<tr><td>فائدة مسطحة</td><td><b>'+fmt(fm)+'</b></td><td>'+fmt(ft)+'</td><td>'+fmt(ft-P)+'</td><td>'+apr(P,fm,n).toFixed(1)+'%</td></tr>'+
  '</tbody></table>'+
  '<p class="note">الفرق في الإجمالي: '+fmt(ft-dt)+' جنيه لصالح المتناقصة. الأرقام قبل رسوم الإدارة والتأمين.</p>';
+ out.classList.add('on');out.style.scrollMarginTop='80px';out.scrollIntoView({behavior:'smooth',block:'start'});
 }
 </script><footer class="ft"><div class="wrap"><div class="cols"><div><h4>أدوات يومية</h4><p>حاسبات وأدوات عربية مجانية تعمل في متصفحك دون تسجيل.</p></div>
 <div><h4>الأدوات</h4><ul><li><a href="zakat.html">حاسبة الزكاة</a></li><li><a href="age.html">حاسبة العمر</a></li><li><a href="percentage.html">حاسبة النسبة المئوية</a></li><li><a href="date-converter.html">محول التاريخ هجري وميلادي</a></li><li><a href="bmi.html">حاسبة مؤشر كتلة الجسم BMI</a></li><li><a href="date-diff.html">حاسبة الفرق بين تاريخين</a></li><li><a href="unit.html">محول الوحدات</a></li><li><a href="discount.html">حاسبة الخصم والتخفيضات</a></li></ul></div><div><h4>المزيد</h4><ul><li><a href="vat.html">حاسبة ضريبة القيمة المضافة</a></li><li><a href="loan.html">حاسبة القسط الشهري للقرض</a></li><li><a href="calories.html">حاسبة السعرات الحرارية</a></li><li><a href="water.html">حاسبة شرب الماء اليومي</a></li><li><a href="gpa.html">حاسبة المعدل التراكمي GPA</a></li><li><a href="wordcount.html">عداد الكلمات والحروف</a></li><li><a href="password.html">مولد كلمات المرور</a></li><li><a href="split.html">حاسبة تقسيم الفاتورة</a></li><li><a href="pregnancy.html">حاسبة الحمل وموعد الولادة</a></li><li><a href="ideal-weight.html">حاسبة الوزن المثالي</a></li><li><a href="installment.html">حاسبة التقسيط: كاش ولا تقسيط؟</a></li><li><a href="grades.html">حاسبة النسبة المئوية للدرجات والتقدير</a></li><li><a href="tafqeet.html">تفقيط الأرقام (كتابة المبلغ بالحروف)</a></li><li><a href="profit-margin.html">حاسبة هامش الربح ونسبة الربح</a></li><li><a href="compound-interest.html">حاسبة الفائدة المركبة والادخار</a></li><li><a href="tasbih.html">سبحة إلكترونية وعداد التسبيح</a></li><li><a href="gold-zakat.html">حاسبة زكاة الذهب</a></li><li><a href="certificates.html">حاسبة عائد الشهادات البنكية</a></li><li><a href="pension.html">حاسبة المعاش التقديرية (قانون 148)</a></li><li><a href="university-fees.html">مخطط المصروفات الجامعية والأقساط</a></li><li><a href="work-hours.html">حاسبة ساعات العمل والأجر بالساعة</a></li></ul></div><div><h4>المقالات</h4><ul><li><a href="zakat-guide.html">دليل الزكاة للمبتدئين: النصاب والح…</a></li><li><a href="gold-zakat-guide.html">زكاة الذهب عيار 21: النصاب وطريقة …</a></li><li><a href="pension-guide.html">كيف يُحسب المعاش في مصر وفق قانون …</a></li><li><a href="certificates-guide.html">شهادات الادخار البنكية: كيف تحسب ع…</a></li><li><a href="articles.html">كل المقالات</a></li></ul><h4 style="margin-top:12px">الموقع</h4><ul><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="terms.html">الشروط والأحكام</a></li><li><a href="https://www.youtube.com/channel/UCrUKFQYuQEMwV-QrZCItqQA" target="_blank" rel="noopener">قناتنا على يوتيوب: حكايات العتمة</a></li></ul></div></div>
