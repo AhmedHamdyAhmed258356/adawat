@@ -24,9 +24,20 @@ window.ADS={nrm:nrm,search:search,all:docs};
 var DK=["اللهم صلِّ وسلِّم على نبينا محمد ﷺ","سبحان الله وبحمده، سبحان الله العظيم","أستغفر الله العظيم وأتوب إليه","لا حول ولا قوة إلا بالله","لا إله إلا الله وحده لا شريك له","حسبي الله لا إله إلا هو عليه توكلت","رب اشرح لي صدري ويسر لي أمري"];
 document.addEventListener("DOMContentLoaded",function(){var d=document.getElementById("dk");if(d)d.textContent=DK[Math.floor(Date.now()/3600000)%DK.length]});
 var $=function(i){return document.getElementById(i)};
-function num(i){return parseFloat($(i).value)}
+(function(){var op=window.parseFloat;
+window.parseFloat=function(v){return op(nrmNum(v))};
+function cv(r){if(!r||!r.querySelectorAll)return;r.querySelectorAll('input[type=number]').forEach(function(e){e.type='text';e.setAttribute('inputmode','decimal');e.setAttribute('autocomplete','off')})}
+document.addEventListener('DOMContentLoaded',function(){cv(document)});
+new MutationObserver(function(ms){ms.forEach(function(m){[].forEach.call(m.addedNodes,function(n){if(n.nodeType===1){if(n.matches&&n.matches('input[type=number]')){n.type='text';n.setAttribute('inputmode','decimal')}cv(n)}})})}).observe(document.documentElement,{childList:true,subtree:true});})();
+var BAD=[],EMPTY=[];
+function nrmNum(t){t=String(t==null?'':t).replace(/[\u0660-\u0669]/g,function(c){return String.fromCharCode(48+c.charCodeAt(0)-1632)}).replace(/[\u06F0-\u06F9]/g,function(c){return String.fromCharCode(48+c.charCodeAt(0)-1776)}).replace(/\u066B/g,'.').replace(/[\u066C\u060C\s\u00A0%\u066A]/g,'');if(/^-?\d+,\d{1,2}$/.test(t))t=t.replace(',','.');t=t.replace(/,/g,'');t=t.replace(/[^0-9.\-]/g,'');var m=t.match(/^-?\d*\.?\d*/);return m?m[0]:''}
+function lblOf(i){var l=document.querySelector('label[for="'+i+'"]');return l?l.textContent.trim():i}
+function num(i){var e=$(i),raw=e?e.value:'',v=nrmNum(raw);if(String(raw).trim()===''){EMPTY.push(lblOf(i));return NaN}var n=parseFloat(v);if(isNaN(n)){BAD.push(lblOf(i));return NaN}return n}
 function fmt(x,d){d=d===undefined?2:d;var L='en-US';try{if(localStorage.getItem('ad_dig')==='ar')L='ar-EG'}catch(e){}return Number(x).toLocaleString(L,{maximumFractionDigits:d})}
-function show(h){var o=$('out');o.innerHTML=h;o.classList.add('on');o.scrollIntoView({behavior:'smooth',block:'nearest'})}
+function show(h){var o=$('out');if(String(h).length<400&&h.indexOf('class="row')<0&&h.indexOf('<table')<0&&(BAD.length||EMPTY.length)){var u=function(a){return a.filter(function(x,k){return a.indexOf(x)===k}).join(' و ')};h=BAD.length?'<p class="note" style="color:#b91c1c;font-weight:700">في خانة مش مفهومة: '+u(BAD)+'. اكتب أرقام بس (مثال: 100000 أو 22.5).</p>':'<p class="note" style="color:#b91c1c;font-weight:700">الخانات دي فاضية أو صفر: '+u(EMPTY)+'. اكتب رقم أكبر من صفر.</p>'}BAD=[];EMPTY=[];o.innerHTML=h;o.classList.add('on');o.style.scrollMarginTop='80px';o.scrollIntoView({behavior:'smooth',block:'start'})}
+document.addEventListener('click',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('btn')){BAD=[];EMPTY=[]}},true);
+document.addEventListener('submit',function(){BAD=[];EMPTY=[]},true);
+document.addEventListener('DOMContentLoaded',function(){document.querySelectorAll('input[type=number]').forEach(function(e){e.type='text';e.setAttribute('inputmode','decimal');e.setAttribute('autocomplete','off')})});
 function copyOut(){var o=$('out');if(!o||!o.innerText.trim())return;(navigator.clipboard?navigator.clipboard.writeText(o.innerText):Promise.reject()).then(function(){var b=event.target,t=b.textContent;b.textContent='تم النسخ';setTimeout(function(){b.textContent=t},1200)}).catch(function(){})}
 document.addEventListener('DOMContentLoaded',function(){
 var f=$('tf');if(f)f.addEventListener('submit',function(e){e.preventDefault();calc()});
@@ -108,6 +119,5 @@ document.addEventListener('DOMContentLoaded',function(){var b=document.getElemen
 var d=document.createElement('div');d.id='google_translate_element';d.style.display='none';document.body.appendChild(d);
 window.gtInit=function(){new google.translate.TranslateElement({pageLanguage:'ar',includedLanguages:'en,ar',autoDisplay:false},'google_translate_element')};
 var s=document.createElement('script');s.src='https://translate.google.com/translate_a/element.js?cb=gtInit';document.body.appendChild(s)})}}catch(x){}})();
-
 
 
