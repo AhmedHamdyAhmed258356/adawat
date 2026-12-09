@@ -1,0 +1,23 @@
+name: IndexNow ping
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping IndexNow with the site sitemap
+        continue-on-error: true
+        run: |
+          set +e
+          KEY=300b03c068b8ad587201545dbd0c2de3
+          BASE=https://ahmedhamdyahmed258356.github.io/adawat
+          [ -f sitemap.xml ] || exit 0
+          URLS=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's/<[^>]*>//g' | sed 's|.*|"&"|' | paste -sd, -)
+          [ -z "$URLS" ] && exit 0
+          printf '{"host":"ahmedhamdyahmed258356.github.io","key":"%s","keyLocation":"%s/%s.txt","urlList":[%s]}' "$KEY" "$BASE" "$KEY" "$URLS" > payload.json
+          curl -s --max-time 20 -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' --data-binary @payload.json
+          exit 0
