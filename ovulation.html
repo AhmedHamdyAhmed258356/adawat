@@ -73,11 +73,13 @@ function pd(v){var p=v.split("-");return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]))
 function addD(d,n){var x=new Date(d.getTime());x.setUTCDate(x.getUTCDate()+n);return x;}
 function fd(d){return d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});}
 function dayName(d){return d.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',timeZone:'UTC'});}
+function dA(n){if(n===1){return 'يوم';}if(n===2){return 'يومين';}if(n>=3&&n<=10){return n+' أيام';}return n+' يومًا';}
 function copyOut(){var o=document.getElementById('out');if(o&&o.innerText){navigator.clipboard&&navigator.clipboard.writeText(o.innerText);}}
 document.getElementById('ovf').addEventListener('submit',function(e){
  e.preventDefault();
  var lv=document.getElementById('lmp').value, cyc=parseInt(document.getElementById('cyc').value,10), lut=parseInt(document.getElementById('lut').value,10);
  var out=document.getElementById('out');
+ out.classList.add('on');
  if(!lv){out.innerHTML='<p class="warn">اكتبي تاريخ أول يوم لآخر دورة الأول.</p>';return;}
  if(!(cyc>=21&&cyc<=40)){out.innerHTML='<p class="warn">طول الدورة لازم يكون بين 21 و40 يوم.</p>';return;}
  if(!(lut>=10&&lut<=16)){out.innerHTML='<p class="warn">طول الطور الأصفر بين 10 و16 يوم. لو مش عارفة سيبيه 14.</p>';return;}
@@ -88,7 +90,7 @@ document.getElementById('ovf').addEventListener('submit',function(e){
  h+='<li><b>الدورة الجاية المتوقعة:</b> '+fd(np)+' ('+dayName(np)+')</li>';
  h+='<li><b>يوم التبويض المتوقع:</b> '+fd(ov)+' ('+dayName(ov)+')</li>';
  h+='<li><b>فترة الخصوبة:</b> من '+fd(fs)+' لـ'+fd(fe)+'</li>';
- h+='<li><b>التبويض بعد:</b> '+(daysToOv>0?daysToOv+' يوم':(daysToOv===0?'النهاردة':'فات بـ'+Math.abs(daysToOv)+' يوم'))+'</li>';
+ h+='<li><b>باقي على التبويض:</b> '+(daysToOv>0?dA(daysToOv):(daysToOv===0?'النهاردة':'فات بـ'+dA(Math.abs(daysToOv))))+'</li>';
  h+='</ul>';
  h+='<h3>الدورات اللي بعدها</h3><table><thead><tr><th>الدورة</th><th>التبويض المتوقع</th><th>فترة الخصوبة</th></tr></thead><tbody>';
  for(var i=1;i<=3;i++){
@@ -98,7 +100,7 @@ document.getElementById('ovf').addEventListener('submit',function(e){
  h+='</tbody></table>';
  if(cyc<21||cyc>35){h+='<p class="warn">طول دورتك خارج المدى 21–35 يوم اللي NHS بيوصفه بأنه طبيعي. الحساب لسه بيمشي، بس الأفضل تكلمي طبيب.</p>';}
  if(daysToOv<-45){h+='<p class="warn">التاريخ ده قديم أكتر من دورة ونصف. استخدمي تاريخ آخر دورة عندك.</p>';}
- h+='<p class="note">النتيجة تقدير مبني على طول الدورة، ومش وسيلة منع حمل. تأكيد يوم التبويض بيكون باختبار التبويض أو السونار.</p>';
+ h+='<p>النتيجة تقدير مبني على طول الدورة، ومش وسيلة منع حمل. تأكيد يوم التبويض بيكون باختبار التبويض أو السونار.</p>';
  out.innerHTML=h;
 });
 </script></body></html>
