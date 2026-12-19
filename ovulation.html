@@ -24,10 +24,10 @@
 <ol>
 <li><b>الدورة الجاية:</b> تاريخ أول يوم لآخر دورة + طول الدورة. لو آخر دورة بدأت 1 ديسمبر والدورة 28 يوم، الجاية 29 ديسمبر.</li>
 <li><b>يوم التبويض:</b> الدورة الجاية − طول الطور الأصفر (14 يوم افتراضيًا) = 15 ديسمبر.</li>
-<li><b>فترة الخصوبة:</b> من 7 أيام قبل التبويض ليوم بعده. في المثال: من 8 ديسمبر لـ16 ديسمبر.</li>
-<li><b>السبب في المدى:</b> الحيوان المنوي بيعيش في جسم المرأة لحد 7 أيام، والبويضة حوالي 24 ساعة. عشان كده الأيام اللي قبل التبويض بتُحسب ضمن فترة الخصوبة، والمدى اللي بعدها يوم واحد.</li>
+<li><b>فترة الخصوبة:</b> من 5 أيام قبل التبويض ليوم التبويض نفسه. في المثال: من 10 ديسمبر لـ15 ديسمبر.</li>
+<li><b>السبب في المدى:</b> الحيوان المنوي قد يعيش في جسم المرأة حتى 5 أيام في الظروف المناسبة، والبويضة حوالي 24 ساعة. لذلك فترة الخصوبة الأساسية هي الأيام الخمسة قبل التبويض ويوم التبويض نفسه، واحتمال الحمل خارجها أقل لكنه ليس صفرًا.</li>
 </ol>
-<p>مثال محسوب كامل: آخر دورة <b>1 ديسمبر 2026</b>، دورة 28 يوم، طور أصفر 14 يوم ← التبويض <b>15 ديسمبر 2026</b>، فترة الخصوبة <b>8 ديسمبر 2026 – 16 ديسمبر 2026</b>، الدورة الجاية <b>29 ديسمبر 2026</b>.</p>
+<p>مثال محسوب كامل: آخر دورة <b>1 ديسمبر 2026</b>، دورة 28 يوم، طور أصفر 14 يوم ← التبويض <b>15 ديسمبر 2026</b>، فترة الخصوبة <b>10 ديسمبر 2026 – 15 ديسمبر 2026</b>، الدورة الجاية <b>29 ديسمبر 2026</b>.</p>
 </div>
 
 <div class="card art"><h2>ليه بنطرح من الدورة الجاية مش بنجمع على آخر دورة</h2>
@@ -55,18 +55,7 @@
 
 <h2 class="sec">أدوات ذات صلة</h2><div class="grid"><a class="tc" href="pregnancy.html" data-cat="صحة"><span class="ic">🤰</span><b>حاسبة الحمل وموعد الولادة</b><span class="d">موعد الولادة المتوقع وأسبوع الحمل الحالي من تاريخ آخر دورة.</span><em>صحة</em></a><a class="tc" href="bmi.html" data-cat="صحة"><span class="ic">⚖️</span><b>حاسبة مؤشر كتلة الجسم BMI</b><span class="d">هل وزنك مناسب لطولك؟ مع مقياس مرئي والوزن المثالي التقريبي.</span><em>صحة</em></a><a class="tc" href="calories.html" data-cat="صحة"><span class="ic">🔥</span><b>حاسبة السعرات الحرارية</b><span class="d">احتياجك اليومي من السعرات حسب الوزن والطول والنشاط.</span><em>صحة</em></a><a class="tc" href="food-calories.html" data-cat="صحة"><span class="ic">🍽️</span><b>سعرات الأطعمة المصرية</b><span class="d">جدول 25 صنفًا: السعرات لكل 100 جرام وللحصة.</span><em>صحة</em></a></div>
 <p class="note">مصدر كل رقم في الموقع وتاريخ آخر تحقق منه في <a href="sources.html">المنهجية والمصادر</a>.</p>
-</main>
-<script>function addDays(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
-function fd(d){return d.toLocaleDateString('ar-EG-u-nu-latn',{day:'numeric',month:'long',year:'numeric'});}
-function calc(){var v=$('lmp').value,c=Math.min(40,Math.max(21,num('cyc')||28));if(!v){show('اختاري تاريخ أول يوم لآخر دورة.');return;}
-var l=new Date(v+'T00:00:00'),today=new Date();today.setHours(0,0,0,0);var adj=c-28;var due=addDays(l,280+adj),conc=addDays(l,14+adj);
-var ds=Math.floor((today-l)/86400000);
-if(ds<0){show('التاريخ في المستقبل. راجعي التاريخ.');return;}
-var h='<div class="row big ok"><span>موعد الولادة المتوقع</span><b>'+fd(due)+'</b></div>';
-if(ds>300){h+='<p class="note">مرّ أكثر من 42 أسبوعًا على التاريخ المُدخل. راجعي التاريخ أو طبيبك.</p>';}
-else{var w=Math.floor(ds/7),d=ds%7,tri=w<14?'الثلث الأول':(w<28?'الثلث الثاني':'الثلث الثالث');
-h+='<div class="row"><span>أسبوع الحمل الحالي</span><b>'+w+' أسبوع و'+d+' يوم</b></div><div class="row"><span>أنتِ في</span><b>'+tri+'</b></div><div class="row"><span>المتبقي حتى الموعد</span><b>'+Math.max(0,Math.ceil((due-today)/86400000))+' يوم</b></div>';}
-h+='<div class="row"><span>تاريخ الحمل التقريبي</span><b>'+fd(conc)+'</b></div>';show(h);}</script><footer class="ft"><div class="wrap"><div class="cols"><div><h4>أدوات يومية</h4><p>حاسبات وأدوات عربية مجانية تعمل في متصفحك دون تسجيل.</p></div>
+</main><footer class="ft"><div class="wrap"><div class="cols"><div><h4>أدوات يومية</h4><p>حاسبات وأدوات عربية مجانية تعمل في متصفحك دون تسجيل.</p></div>
 <div><h4>الأدوات</h4><ul><li><a href="zakat.html">حاسبة الزكاة</a></li><li><a href="age.html">حاسبة العمر</a></li><li><a href="percentage.html">حاسبة النسبة المئوية</a></li><li><a href="date-converter.html">محول التاريخ هجري وميلادي</a></li><li><a href="bmi.html">حاسبة مؤشر كتلة الجسم BMI</a></li><li><a href="date-diff.html">حاسبة الفرق بين تاريخين</a></li><li><a href="unit.html">محول الوحدات</a></li><li><a href="discount.html">حاسبة الخصم والتخفيضات</a></li></ul></div><div><h4>المزيد</h4><ul><li><a href="vat.html">حاسبة ضريبة القيمة المضافة</a></li><li><a href="loan.html">حاسبة القسط الشهري للقرض</a></li><li><a href="calories.html">حاسبة السعرات الحرارية</a></li><li><a href="water.html">حاسبة شرب الماء اليومي</a></li><li><a href="gpa.html">حاسبة المعدل التراكمي GPA</a></li><li><a href="wordcount.html">عداد الكلمات والحروف</a></li><li><a href="password.html">مولد كلمات المرور</a></li><li><a href="split.html">حاسبة تقسيم الفاتورة</a></li><li><a href="pregnancy.html">حاسبة الحمل وموعد الولادة</a></li><li><a href="ideal-weight.html">حاسبة الوزن المثالي</a></li><li><a href="installment.html">حاسبة التقسيط: كاش ولا تقسيط؟</a></li><li><a href="grades.html">حاسبة النسبة المئوية للدرجات والتقدير</a></li><li><a href="tafqeet.html">تفقيط الأرقام (كتابة المبلغ بالحروف)</a></li><li><a href="profit-margin.html">حاسبة هامش الربح ونسبة الربح</a></li><li><a href="compound-interest.html">حاسبة الفائدة المركبة والادخار</a></li><li><a href="tasbih.html">سبحة إلكترونية وعداد التسبيح</a></li><li><a href="gold-zakat.html">حاسبة زكاة الذهب</a></li><li><a href="certificates.html">حاسبة عائد الشهادات البنكية</a></li><li><a href="pension.html">حاسبة المعاش التقديرية (قانون 148)</a></li><li><a href="university-fees.html">مخطط المصروفات الجامعية والأقساط</a></li><li><a href="work-hours.html">حاسبة ساعات العمل والأجر بالساعة</a></li><li><a href="end-of-service.html">حاسبة مكافأة نهاية الخدمة</a></li></ul></div><div><h4>المقالات</h4><ul><li><a href="zakat-guide.html">دليل الزكاة للمبتدئين: النصاب والح…</a></li><li><a href="gold-zakat-guide.html">زكاة الذهب عيار 21: النصاب وطريقة …</a></li><li><a href="pension-guide.html">كيف يُحسب المعاش في مصر وفق قانون …</a></li><li><a href="certificates-guide.html">شهادات الادخار البنكية: كيف تحسب ع…</a></li><li><a href="articles.html">كل المقالات</a></li></ul><h4 style="margin-top:12px">الموقع</h4><ul><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="terms.html">الشروط والأحكام</a></li><li><a href="https://www.youtube.com/channel/UCrUKFQYuQEMwV-QrZCItqQA" target="_blank" rel="noopener">قناتنا على يوتيوب: حكايات العتمة</a></li></ul></div></div>
 <div class="cp">© 2026 أدوات يومية. النتائج تقديرية للمساعدة فقط.</div></div></footer><script>
 function pd(v){var p=v.split("-");return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
@@ -84,7 +73,7 @@ document.getElementById('ovf').addEventListener('submit',function(e){
  if(!(cyc>=21&&cyc<=40)){out.innerHTML='<p class="warn">طول الدورة لازم يكون بين 21 و40 يوم.</p>';return;}
  if(!(lut>=10&&lut<=16)){out.innerHTML='<p class="warn">طول الطور الأصفر بين 10 و16 يوم. لو مش عارفة سيبيه 14.</p>';return;}
  var lmp=pd(lv), today=new Date(); today.setUTCHours(0,0,0,0);
- var ov=addD(lmp,cyc-lut), fs=addD(ov,-7), fe=addD(ov,1), np=addD(lmp,cyc);
+ var ov=addD(lmp,cyc-lut), fs=addD(ov,-5), fe=ov, np=addD(lmp,cyc);
  var daysToOv=Math.round((ov-today)/86400000);
  var h='<h3>النتيجة</h3><ul class="res">';
  h+='<li><b>الدورة الجاية المتوقعة:</b> '+fd(np)+' ('+dayName(np)+')</li>';
@@ -95,7 +84,7 @@ document.getElementById('ovf').addEventListener('submit',function(e){
  h+='<h3>الدورات اللي بعدها</h3><table><thead><tr><th>الدورة</th><th>التبويض المتوقع</th><th>فترة الخصوبة</th></tr></thead><tbody>';
  for(var i=1;i<=3;i++){
    var p2=addD(lmp,cyc*i), o2=addD(p2,-lut);
-   h+='<tr><td>'+fd(p2)+'</td><td>'+fd(o2)+'</td><td>'+fd(addD(o2,-7))+' – '+fd(addD(o2,1))+'</td></tr>';
+   h+='<tr><td>'+fd(p2)+'</td><td>'+fd(o2)+'</td><td>'+fd(addD(o2,-5))+' – '+fd(o2)+'</td></tr>';
  }
  h+='</tbody></table>';
  if(cyc<21||cyc>35){h+='<p class="warn">طول دورتك خارج المدى 21–35 يوم اللي NHS بيوصفه بأنه طبيعي. الحساب لسه بيمشي، بس الأفضل تكلمي طبيب.</p>';}

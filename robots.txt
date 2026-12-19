@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://ahmedhamdyahmed258356.github.io/adawat/sitemap.xml
+Sitemap: https://ahmedhamdyahmed258356.github.io/adawat/sitemap-2.xml

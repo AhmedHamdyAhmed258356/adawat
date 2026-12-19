@@ -28,7 +28,7 @@
 function pension(w,y,k){var w2=Math.min(w,P_MAXW),raw=w2*y/k,cap=Math.min(0.8*w2,0.8*P_MAXW),p=Math.min(raw,cap),floor=0.65*P_MINW;if(k==45&&p<floor)p=floor;return {raw:raw,capped:raw>cap,cap:cap,pension:p,floor:floor,floored:k==45&&Math.min(raw,cap)<floor};}
 function calc(){var w=num('pw'),y=num('py'),k=+$('pa').value;if(!w||!y||w<=0||y<=0){show('أدخل أجر التسوية وسنوات الاشتراك.');return;}
 var r=pension(w,y,k),h='';if(w>P_MAXW)h+='<p class="note">تم اعتبار أجر التسوية بحد أقصى '+fmt(P_MAXW,0)+' (الحد الأقصى لأجر الاشتراك 2026).</p>';
-h+='<div class="row big ok"><span>المعاش الشهري التقديري</span><b>'+fmt(r.pension)+'</b></div><div class="row"><span>قبل تطبيق السقف</span><b>'+fmt(r.raw)+'</b></div><div class="row"><span>سقف المعاش (80٪)</span><b>'+fmt(r.cap)+'</b></div>';
+if(k!=45)h+='<p class="note">تنبيه: المعاش المبكر له شروط استحقاق إضافية (منها مدة اشتراك لا تقل عن 300 شهر وألا يقل المعاش عن 50٪ من أجر التسوية) — الرقم هنا تقدير للمعادلة فقط ولا يعني تحقق الاستحقاق.</p>';h+='<div class="row big ok"><span>المعاش الشهري التقديري</span><b>'+fmt(r.pension)+'</b></div><div class="row"><span>قبل تطبيق السقف</span><b>'+fmt(r.raw)+'</b></div><div class="row"><span>سقف المعاش (80٪)</span><b>'+fmt(r.cap)+'</b></div>';
 if(r.capped&&!r.floored)h+='<p class="note">تم تطبيق السقف: المعاش لا يزيد عن 80٪ من أجر التسوية ولا عن 80٪ من الحد الأقصى لأجر الاشتراك.</p>';
 if(y<15)h+='<p class="note">مدة الاشتراك أقل من 180 شهرًا (15 سنة)، وهي المدة المطلوبة لاستحقاق معاش الشيخوخة حسب المصادر المذكورة. راجع الهيئة بشأن التعويض أو شراء المدة.</p>';
 if(r.floored)h+='<p class="note">تم تطبيق الحد الأدنى للمعاش '+fmt(r.floor,0)+' (65٪ من الحد الأدنى لأجر الاشتراك 2026) في معاش الشيخوخة عند سن 60.</p>';
