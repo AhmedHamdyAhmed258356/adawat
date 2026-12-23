@@ -301,3 +301,60 @@ footer.ft li{font-size:.9rem}
 @media(prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
 }
+
+/* ============================================================
+   Motion layer — CSS only, no library, no critical-path JS.
+   Everything here degrades to the static page if unsupported,
+   and every animation is disabled under prefers-reduced-motion.
+   ============================================================ */
+
+/* 1. page-to-page morph instead of the white flash */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:v2-fade-out .16s ease-out both}
+::view-transition-new(root){animation:v2-fade-in .18s ease-out both}
+.hero h1,h1.pt{view-transition-name:page-title}
+::view-transition-group(page-title){animation-duration:.2s;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+@keyframes v2-fade-out{to{opacity:0;transform:translateY(-4px)}}
+@keyframes v2-fade-in{from{opacity:0;transform:translateY(6px)}}
+
+/* 2. calculator result reveal */
+@keyframes v2-out-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.out.on{animation:v2-out-in .16s ease-out both}
+.row.big b,.row.ok b,.out b{font-variant-numeric:tabular-nums}
+.btn:active{transform:translateY(1px)}
+
+/* 3. cards and sections rise as they enter the viewport */
+@keyframes v2-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){
+  .tc,.feat div,.pop .tc{animation:v2-rise linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  .sec,.art h2{animation:v2-rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  .grid>.tc:nth-child(3n+2){animation-delay:40ms}
+  .grid>.tc:nth-child(3n+3){animation-delay:80ms}
+}
+
+/* 4a. hero settles in once, 200ms, no JS */
+@keyframes v2-hero-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@supports (animation-timeline: view()){ /* same browsers support @starting-style in practice */ }
+.hero .badge,.hero h1,.hero p,.hero .search,.hero .chips{animation:v2-hero-in .2s ease-out both}
+.hero h1{animation-delay:60ms}
+.hero p{animation-delay:120ms}
+.hero .search{animation-delay:160ms}
+.hero .chips{animation-delay:200ms}
+
+/* 4b. header condenses on scroll */
+@keyframes v2-hdr{from{height:64px}to{height:52px}}
+@keyframes v2-hdr-line{from{box-shadow:0 0 0 0 rgba(15,20,25,0)}to{box-shadow:0 1px 0 0 var(--v2-line)}}
+@supports (animation-timeline: scroll()){
+  header.top .wrap{animation:v2-hdr linear both;animation-timeline:scroll(root);animation-range:0 120px}
+  header.top{animation:v2-hdr-line linear both;animation-timeline:scroll(root);animation-range:0 120px}
+}
+
+/* honour reduced motion everywhere, including the header and page transitions */
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  .out.on,.hero .badge,.hero h1,.hero p,.hero .search,.hero .chips{animation:none!important}
+  header.top .wrap{animation:none!important;height:64px!important}
+  header.top{animation:none!important}
+  .tc,.feat div,.pop .tc,.sec,.art h2{animation:none!important;opacity:1!important;transform:none!important}
+}
