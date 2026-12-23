@@ -105,7 +105,7 @@ nav.main a:hover{color:var(--v2-accent);text-decoration:none}
   border:1px solid #cfe8e3;border-radius:999px;
   padding:5px 12px;font-size:.82rem;font-weight:700;margin-bottom:var(--v2-s3);
 }
-.hero h1{color:var(--v2-ink)!important;margin:0 0 var(--v2-s2);max-width:17ch;text-wrap:balance}
+.hero h1{color:var(--v2-ink)!important;margin:0 0 var(--v2-s2);font-size:clamp(1.55rem,1.05rem + 1.9vw,2.6rem)!important;line-height:1.28!important;max-width:8.2em!important;text-wrap:balance}
 .hero p{color:var(--v2-ink-2)!important;opacity:1!important;max-width:60ch;margin:0 0 var(--v2-s4);font-size:clamp(1rem,.9rem + .35vw,1.1rem)}
 .hero .badge,.hero h1,.hero p,.hero .search,.hero .chips,.hero .trust{opacity:1!important;animation:none!important;transform:none!important}
 
@@ -280,6 +280,7 @@ footer.ft li{font-size:.9rem}
 [data-theme=dark] .btn.ghost{background:transparent!important;color:var(--v2-ink)!important;border-color:var(--v2-line-strong)!important}
 
 /* ---------- responsive ---------- */
+@media(max-width:480px){.hero h1{max-width:none!important}}
 @media(max-width:720px){
   .hero{padding:24px 0 28px}
   .hero h1{max-width:none}
