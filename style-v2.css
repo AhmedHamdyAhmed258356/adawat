@@ -285,7 +285,11 @@ footer.ft li{font-size:.9rem}
   .grid{grid-template-columns:1fr}
   nav.main{background:var(--v2-surface)!important;border-bottom:1px solid var(--v2-line)}
   nav.main a{padding:12px 0}
+  body{padding-bottom:78px}          /* clear the fixed mobile nav */
+  .btns{display:flex;flex-wrap:wrap}
   .btns .btn,.btn{width:100%;text-align:center}
+  .btns .btn{flex:1 1 46%;width:auto}
+  .mnav{border-top:1px solid var(--v2-line)!important;background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   th,td{padding:9px 10px;font-size:.88rem}
 }
 @media(prefers-reduced-motion:reduce){
