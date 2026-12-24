@@ -517,7 +517,7 @@ footer.ft li{font-size:.9rem}
   .grid{grid-template-columns:1fr}
   nav.main{background:var(--v2-surface)!important;border-bottom:1px solid var(--v2-line)}
   nav.main a{padding:12px 0}
-  body{padding-bottom:96px}          /* clear the fixed mobile nav (76px tall) */
+  body{padding-bottom:112px}          /* clear the fixed mobile nav (76px tall) */
   .btns{display:flex;flex-wrap:wrap}
   .btns .btn,.btn{width:100%;text-align:center}
   .btns .btn:not(.ghost){flex:1 1 100%;order:-1}          /* primary: own line, first */
