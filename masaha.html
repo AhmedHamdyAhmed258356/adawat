@@ -93,7 +93,7 @@ function msCalc(){
  '<div class="row"><span>مجموع الأسهم</span><b>'+fmt(sahm,2)+' سهم</b></div>';
 }
 function msRev(){
- var m2=parseFloat(document.getElementById('m2').value)||0, sahm=m2/PER, f=Math.floor(sahm/576), r=sahm-f*576, q=Math.floor(r/24), s=r-q*24; if(s>23.9995){s=0;q++;} if(q>=24){q-=24;f++;}
+ var m2=parseFloat(document.getElementById('m2').value)||0, sahm=m2/PER, f=Math.floor(sahm/576), r=sahm-f*576, q=Math.floor(r/24), s=r-q*24; s=Math.round(s*100)/100; if(s>=24){s=0;q++;} if(q>=24){q-=24;f++;}
  document.getElementById('out2').innerHTML='<div class="row big ok"><span>'+fmt(m2,2)+' م²</span><b>'+fmt(f)+' فدان و'+fmt(q)+' قيراط و'+fmt(s,2)+' سهم</b></div>'+
  '<div class="row"><span>بالهكتار</span><b>'+fmt(m2/10000,4)+' هكتار</b></div>';
 }
