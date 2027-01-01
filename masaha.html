@@ -33,6 +33,20 @@
 </form>
 <div id="out2" class="out" aria-live="polite"></div></div>
 
+<div class="card"><h2>اجمع أو اطرح مساحتين</h2>
+<p>إذا كانت معك قطعتان مكتوبتان بالفدان والقيراط والسهم وتريد مجموعهما أو الفرق بينهما، اكتب كل مساحة في صفها ثم اختر العملية. الجمع والطرح فقط: ضرب مساحتين أو قسمتهما لا يعطي مساحة، ولهذا لا تجدهما هنا.</p>
+<form id="ms3" autocomplete="off">
+<label for="fa">المساحة الأولى: فدان</label><input type="number" id="fa" inputmode="decimal" min="0" step="any" value="1">
+<label for="qa">قيراط</label><input type="number" id="qa" inputmode="decimal" min="0" step="any" value="6">
+<label for="sa">سهم</label><input type="number" id="sa" inputmode="decimal" min="0" step="any" value="12">
+<label for="fb">المساحة الثانية: فدان</label><input type="number" id="fb" inputmode="decimal" min="0" step="any" value="0">
+<label for="qb">قيراط</label><input type="number" id="qb" inputmode="decimal" min="0" step="any" value="18">
+<label for="sb">سهم</label><input type="number" id="sb" inputmode="decimal" min="0" step="any" value="6">
+<label for="op">العملية</label><select id="op"><option value="add">جمع</option><option value="sub">طرح</option></select>
+<div class="btns"><button type="submit" class="btn">احسب</button></div>
+</form>
+<div id="out3" class="out" aria-live="polite"></div></div>
+
 <div class="card art"><h2>من أين جاء الرقم</h2>
 <p>أصل الحساب وحدة قديمة اسمها <b>القصبة</b>، طولها 3.55 متر، ومساحة القصبة المربعة 12.6 متر مربع. الفدان نحو 333 قصبة مربعة وثلث، وهذا ما يعطي 4,200.83 متر مربع.</p>
 <p>قدّر عبد الله باشا فكري الفدان في «الفوائد الفكرية للمكاتب المصرية» (1893، ص 15) بثلاثمائة وثلاثة وثلاثين قصبة مربعة وكسورًا من قصبة، أي 7,466 ذراعًا معماريًا مربعًا وكسورًا، أي 4,200 متر مربع وكسورًا. ومن هذا التقدير جاء الرقم المتداول اليوم.</p>
@@ -120,6 +134,21 @@ function msRev(){
 document.getElementById('ms').addEventListener('submit',function(e){e.preventDefault();msCalc();});
 document.getElementById('ms2').addEventListener('submit',function(e){e.preventDefault();msRev();});
 msCalc();
+function num(id){return parseFloat(document.getElementById(id).value)||0;}
+function toSahm(f,q,s){return f*576+q*24+s;}
+function splitSahm(t){var f=Math.floor(t/576),r=t-f*576,q=Math.floor(r/24),s=r-q*24;return {f:f,q:q,s:s};}
+function msOps(){
+ var a=toSahm(num('fa'),num('qa'),num('sa')),b=toSahm(num('fb'),num('qb'),num('sb'));
+ var op=document.getElementById('op').value,t=(op==='sub')?a-b:a+b;
+ var el=document.getElementById('out3');
+ if(t<0){el.innerHTML='<div class="row"><span>المساحة الثانية أكبر من الأولى</span><b>لا مساحة سالبة</b></div>';return;}
+ var r=splitSahm(t);
+ el.innerHTML='<div class="row big ok"><span>'+(op==='sub'?'الفرق':'المجموع')+'</span><b>'+fmt(r.f)+' فدان و'+fmt(r.q)+' قيراط و'+fmt(r.s,2)+' سهم</b></div>'+
+ '<div class="row"><span>بالمتر المربع</span><b>'+fmt(t*PER,2)+' م²</b></div>'+
+ '<div class="row"><span>مجموع الأسهم</span><b>'+fmt(t,2)+' سهم</b></div>';
+}
+document.getElementById('ms3').addEventListener('submit',function(e){e.preventDefault();msOps();});
+msOps();
 function msCopy(){var t=document.getElementById('out').innerText+' | '+document.getElementById('out2').innerText; if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){alert('تم النسخ');});} }
 </script><footer class="ft"><div class="wrap"><div class="cols"><div><h4>أدوات يومية</h4><p>حاسبات وأدوات عربية مجانية تعمل في متصفحك دون تسجيل.</p></div>
 <div><h4>الأدوات</h4><ul><li><a href="zakat.html">حاسبة الزكاة</a></li><li><a href="age.html">حاسبة العمر</a></li><li><a href="percentage.html">حاسبة النسبة المئوية</a></li><li><a href="date-converter.html">محول التاريخ هجري وميلادي</a></li><li><a href="bmi.html">حاسبة مؤشر كتلة الجسم BMI</a></li><li><a href="date-diff.html">حاسبة الفرق بين تاريخين</a></li><li><a href="unit.html">محول الوحدات</a></li><li><a href="discount.html">حاسبة الخصم والتخفيضات</a></li></ul></div><div><h4>المزيد</h4><ul><li><a href="vat.html">حاسبة ضريبة القيمة المضافة</a></li><li><a href="loan.html">حاسبة القسط الشهري للقرض</a></li><li><a href="calories.html">حاسبة السعرات الحرارية</a></li><li><a href="water.html">حاسبة شرب الماء اليومي</a></li><li><a href="gpa.html">حاسبة المعدل التراكمي GPA</a></li><li><a href="wordcount.html">عداد الكلمات والحروف</a></li><li><a href="password.html">مولد كلمات المرور</a></li><li><a href="split.html">حاسبة تقسيم الفاتورة</a></li><li><a href="pregnancy.html">حاسبة الحمل وموعد الولادة</a></li><li><a href="ideal-weight.html">حاسبة الوزن المثالي</a></li><li><a href="installment.html">حاسبة التقسيط: كاش ولا تقسيط؟</a></li><li><a href="grades.html">حاسبة النسبة المئوية للدرجات والتقدير</a></li><li><a href="tafqeet.html">تفقيط الأرقام (كتابة المبلغ بالحروف)</a></li><li><a href="profit-margin.html">حاسبة هامش الربح ونسبة الربح</a></li><li><a href="compound-interest.html">حاسبة الفائدة المركبة والادخار</a></li><li><a href="tasbih.html">سبحة إلكترونية وعداد التسبيح</a></li><li><a href="gold-zakat.html">حاسبة زكاة الذهب</a></li><li><a href="certificates.html">حاسبة عائد الشهادات البنكية</a></li><li><a href="pension.html">حاسبة المعاش التقديرية (قانون 148)</a></li><li><a href="university-fees.html">مخطط المصروفات الجامعية والأقساط</a></li><li><a href="work-hours.html">حاسبة ساعات العمل والأجر بالساعة</a></li><li><a href="end-of-service.html">حاسبة مكافأة نهاية الخدمة</a></li></ul></div><div><h4>المقالات</h4><ul><li><a href="zakat-guide.html">دليل الزكاة للمبتدئين: النصاب والح…</a></li><li><a href="gold-zakat-guide.html">زكاة الذهب عيار 21: النصاب وطريقة …</a></li><li><a href="pension-guide.html">كيف يُحسب المعاش في مصر وفق قانون …</a></li><li><a href="certificates-guide.html">شهادات الادخار البنكية: كيف تحسب ع…</a></li><li><a href="articles.html">كل المقالات</a></li></ul><h4 style="margin-top:12px">الموقع</h4><ul><li><a href="about.html">عن الموقع</a></li><li><a href="contact.html">اتصل بنا</a></li><li><a href="privacy.html">سياسة الخصوصية</a></li><li><a href="terms.html">الشروط والأحكام</a></li><li><a href="https://www.youtube.com/channel/UCrUKFQYuQEMwV-QrZCItqQA" target="_blank" rel="noopener">قناتنا على يوتيوب: حكايات العتمة</a></li></ul></div></div>
