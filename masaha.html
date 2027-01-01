@@ -125,11 +125,13 @@ function msCalc(){
  document.getElementById('out').innerHTML='<div class="row big ok"><span>'+fmt(f)+' فدان و'+fmt(q)+' قيراط و'+fmt(s)+' سهم</span><b>'+fmt(m2,2)+' م²</b></div>'+
  '<div class="row"><span>بالهكتار</span><b>'+fmt(m2/10000,4)+' هكتار</b></div>'+
  '<div class="row"><span>مجموع الأسهم</span><b>'+fmt(sahm,2)+' سهم</b></div>';
+document.getElementById('out').classList.add('on');
 }
 function msRev(){
  var m2=parseFloat(document.getElementById('m2').value)||0, sahm=m2/PER, f=Math.floor(sahm/576), r=sahm-f*576, q=Math.floor(r/24), s=r-q*24; s=Math.round(s*100)/100; if(s>=24){s=0;q++;} if(q>=24){q-=24;f++;}
  document.getElementById('out2').innerHTML='<div class="row big ok"><span>'+fmt(m2,2)+' م²</span><b>'+fmt(f)+' فدان و'+fmt(q)+' قيراط و'+fmt(s,2)+' سهم</b></div>'+
  '<div class="row"><span>بالهكتار</span><b>'+fmt(m2/10000,4)+' هكتار</b></div>';
+document.getElementById('out2').classList.add('on');
 }
 document.getElementById('ms').addEventListener('submit',function(e){e.preventDefault();msCalc();});
 document.getElementById('ms2').addEventListener('submit',function(e){e.preventDefault();msRev();});
@@ -141,11 +143,12 @@ function msOps(){
  var a=toSahm(num('fa'),num('qa'),num('sa')),b=toSahm(num('fb'),num('qb'),num('sb'));
  var op=document.getElementById('op').value,t=(op==='sub')?a-b:a+b;
  var el=document.getElementById('out3');
- if(t<0){el.innerHTML='<div class="row"><span>المساحة الثانية أكبر من الأولى</span><b>لا مساحة سالبة</b></div>';return;}
+ if(t<0){el.innerHTML='<div class="row"><span>المساحة الثانية أكبر من الأولى</span><b>لا مساحة سالبة</b></div>';el.classList.add('on');return;}
  var r=splitSahm(t);
  el.innerHTML='<div class="row big ok"><span>'+(op==='sub'?'الفرق':'المجموع')+'</span><b>'+fmt(r.f)+' فدان و'+fmt(r.q)+' قيراط و'+fmt(r.s,2)+' سهم</b></div>'+
  '<div class="row"><span>بالمتر المربع</span><b>'+fmt(t*PER,2)+' م²</b></div>'+
  '<div class="row"><span>مجموع الأسهم</span><b>'+fmt(t,2)+' سهم</b></div>';
+el.classList.add('on');
 }
 document.getElementById('ms3').addEventListener('submit',function(e){e.preventDefault();msOps();});
 msOps();
